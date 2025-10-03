@@ -42,6 +42,10 @@ def main():
         for asteroid in asteroids:
             if asteroid.check_collition(player):
                 sys.exit("Game over!")
+            for bullet in shots:
+                if bullet.check_collition(asteroid):
+                    bullet.kill()
+                    asteroid.split()
 
         screen.fill("black")
         for unit in drawable:
